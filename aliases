@@ -1,11 +1,15 @@
 # Navigation
 alias cd='cd -L'
 
+# Colors
+eval "$(dircolors -b)"
+alias ls='ls --color=auto'
+
 # Search
-alias grep='grep --color'
+alias grep='grep --color=auto'
 
 # Tree (uses eza if available)
-if command -v eza &>/dev/null; then
+if command -v eza >/dev/null 2>&1; then
   alias tree='eza --tree --icons=never'
 fi
 
@@ -14,5 +18,8 @@ if [ -n "$DISPLAY" ] || [ -n "$WAYLAND_DISPLAY" ]; then
   alias open='xdg-open'
 fi
 
-alias vi='/usr/bin/vim'
-alias vim='/usr/bin/nvim'
+if command -v nvim >/dev/null 2>&1; then
+  alias vim='nvim'
+fi
+
+alias cdg='cd "$(git rev-parse --show-toplevel 2>/dev/null)"'

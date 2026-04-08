@@ -172,4 +172,8 @@ git() {
   return $ret
 }
 
-PROMPT_COMMAND="_set_prompt"
+if [ -n "$PROMPT_COMMAND" ]; then
+  PROMPT_COMMAND="_set_prompt;$PROMPT_COMMAND"
+else
+  PROMPT_COMMAND="_set_prompt"
+fi
