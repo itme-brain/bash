@@ -69,7 +69,7 @@ _read_branch() {
   # Submodule: .git is a file with "gitdir: <path>"
   if [ -f "$git_dir" ]; then
     read -r _ head_file < "$git_dir"
-    head_file="$head_file/HEAD"
+    head_file="$_git_root/$head_file/HEAD"
   else
     head_file="$git_dir/HEAD"
   fi
@@ -126,7 +126,7 @@ _set_prompt() {
   # Get branch (can change without cd) - if fails, git root is gone
   if ! _read_branch; then
     unset "_dir_cache[$PWD]"
-    _set_prompt
+    PS1="\u@\h:\w\$"
     return
   fi
 
